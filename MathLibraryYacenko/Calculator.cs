@@ -98,6 +98,7 @@ namespace MathLibraryYacenko
             return true;
         }
 
+        // более масштабируемый код
         // Вычисление площади круга
         public static double CalculateCircleArea(double radius)
         {

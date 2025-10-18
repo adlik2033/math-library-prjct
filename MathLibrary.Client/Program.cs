@@ -58,6 +58,7 @@ Console.WriteLine($"Корни: x1 = {x1}, x2 = {x2}");
 // Вывод: Корни: x1 = 2, x2 = 1
 
 
+// легкий вывод
 // Тестирование площади круга
 double radius = 5;
 Console.WriteLine($"Площадь круга с радиусом {radius}: {Calculator.CalculateCircleArea(radius):F2}");
