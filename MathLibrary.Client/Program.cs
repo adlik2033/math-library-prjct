@@ -2,6 +2,7 @@
 using System;
 
 Console.WriteLine("Демонстрация работы MathLibrary.dll");
+Console.WriteLine("Немножко изменений для практики 2");
 
 double x = 10, y = 4;
 
