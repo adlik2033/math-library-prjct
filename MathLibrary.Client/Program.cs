@@ -58,17 +58,20 @@ Console.WriteLine($"Корни: x1 = {x1}, x2 = {x2}");
 // Вывод: Корни: x1 = 2, x2 = 1
 
 
+// Тестирование площади круга
+double radius = 5;
+Console.WriteLine($"Площадь круга с радиусом {radius}: {Calculator.CalculateCircleArea(radius):F2}");
 
-// для гита
+// Тестирование конвертации температур
+double celsius = 25;
+Console.WriteLine($"{celsius}°C = {Calculator.CelsiusToFahrenheit(celsius):F2}°F");
 
-// для гита
+// Тестирование гипотенузы
+double w = 3, ww = 4;
+Console.WriteLine($"Гипотенуза треугольника с катетами {w} и {ww}: {Calculator.CalculateHypotenuse(w, ww):F2}");
 
-// для гита
-
-// для гита
-
-// для гита
-
-// для гита
-
+// Полная конвертация температур
+Calculator.ConvertTemperature(100, "C", "F");
+Calculator.ConvertTemperature(32, "F", "C");
+Calculator.ConvertTemperature(0, "C", "K");
 

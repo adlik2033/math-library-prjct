@@ -97,5 +97,103 @@ namespace MathLibraryYacenko
             }
             return true;
         }
+
+        // Вычисление площади круга
+        public static double CalculateCircleArea(double radius)
+        {
+            if (radius < 0)
+                throw new ArgumentException("Радиус не может быть отрицательным");
+
+            return Math.PI * Math.Pow(radius, 2);
+        }
+
+        // Вычисление длины окружности
+        public static double CalculateCircleCircumference(double radius)
+        {
+            if (radius < 0)
+                throw new ArgumentException("Радиус не может быть отрицательным");
+
+            return 2 * Math.PI * radius;
+        }
+
+        // Цельсий в Фаренгейт
+        public static double CelsiusToFahrenheit(double celsius)
+        {
+            return (celsius * 9 / 5) + 32;
+        }
+
+        // Фаренгейт в Цельсий
+        public static double FahrenheitToCelsius(double fahrenheit)
+        {
+            return (fahrenheit - 32) * 5 / 9;
+        }
+
+        // Цельсий в Кельвин
+        public static double CelsiusToKelvin(double celsius)
+        {
+            return celsius + 273.15;
+        }
+
+        // Кельвин в Цельсий
+        public static double KelvinToCelsius(double kelvin)
+        {
+            return kelvin - 273.15;
+        }
+
+        // Полная конвертация между всеми системами
+        public static void ConvertTemperature(double value, string fromUnit, string toUnit)
+        {
+            double result = 0;
+            string from = fromUnit.ToLower();
+            string to = toUnit.ToLower();
+
+            // Конвертируем в Цельсий сначала
+            double celsius = from switch
+            {
+                "c" or "celsius" => value,
+                "f" or "fahrenheit" => FahrenheitToCelsius(value),
+                "k" or "kelvin" => KelvinToCelsius(value),
+                _ => throw new ArgumentException("Неизвестная единица измерения")
+            };
+
+            // Затем конвертируем в целевую единицу
+            result = to switch
+            {
+                "c" or "celsius" => celsius,
+                "f" or "fahrenheit" => CelsiusToFahrenheit(celsius),
+                "k" or "kelvin" => CelsiusToKelvin(celsius),
+                _ => throw new ArgumentException("Неизвестная единица измерения")
+            };
+
+            Console.WriteLine($"{value}°{fromUnit} = {result:F2}°{toUnit}");
+        }
+
+        // Расчет гипотенузы по двум катетам
+        public static double CalculateHypotenuse(double a, double b)
+        {
+            if (a <= 0 || b <= 0)
+                throw new ArgumentException("Длины сторон должны быть положительными");
+
+            return Math.Sqrt(Math.Pow(a, 2) + Math.Pow(b, 2));
+        }
+
+        // Расчет площади прямоугольного треугольника
+        public static double CalculateRightTriangleArea(double a, double b)
+        {
+            if (a <= 0 || b <= 0)
+                throw new ArgumentException("Длины сторон должны быть положительными");
+
+            return (a * b) / 2;
+        }
+
+        // Проверка на прямоугольный треугольник
+        public static bool IsRightTriangle(double a, double b, double c)
+        {
+            double[] sides = { a, b, c };
+            Array.Sort(sides);
+
+            // Теорема Пифагора
+            return Math.Abs(Math.Pow(sides[2], 2) - (Math.Pow(sides[0], 2) + Math.Pow(sides[1], 2))) < 0.0001;
+        }
     }
 }
